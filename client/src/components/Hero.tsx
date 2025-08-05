@@ -84,25 +84,7 @@ export default function Hero() {
                   alt="Venkanna Babu Pamarthi"
                   className="w-80 h-80 rounded-full object-cover shadow-2xl group-hover:scale-110 transition-transform duration-700"
                 />
-                {/* Floating icons around profile */}
-                <div className="absolute -top-2 -right-2 w-12 h-12 bg-blue-accent rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:animate-pulse transition-all duration-500 hover:scale-125 hover:rotate-12 cursor-pointer">
-                  <Code className="text-dark-primary" size={20} />
-                </div>
-                <div className="absolute -bottom-2 -left-2 w-12 h-12 bg-teal-accent rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:animate-pulse transition-all duration-500 hover:scale-125 hover:rotate-12 cursor-pointer" style={{transitionDelay: '0.2s'}}>
-                  <Sparkles className="text-dark-primary" size={20} />
-                </div>
-                <div className="absolute top-1/4 -right-4 w-10 h-10 bg-green-accent rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:animate-pulse transition-all duration-500 hover:scale-125 hover:rotate-12 cursor-pointer" style={{transitionDelay: '0.4s'}}>
-                  <Zap className="text-dark-primary" size={16} />
-                </div>
-                <div className="absolute top-1/4 -left-4 w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:animate-pulse transition-all duration-500 hover:scale-125 hover:rotate-12 cursor-pointer" style={{transitionDelay: '0.6s'}}>
-                  <Heart className="text-white" size={16} />
-                </div>
-                <div className="absolute bottom-1/4 -right-4 w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:animate-pulse transition-all duration-500 hover:scale-125 hover:rotate-12 cursor-pointer" style={{transitionDelay: '0.8s'}}>
-                  <Coffee className="text-dark-primary" size={14} />
-                </div>
-                <div className="absolute bottom-1/4 -left-4 w-8 h-8 bg-red-500 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 group-hover:animate-pulse transition-all duration-500 hover:scale-125 hover:rotate-12 cursor-pointer" style={{transitionDelay: '1s'}}>
-                  <Rocket className="text-white" size={14} />
-                </div>
+               
               </div>
             </div>
           </div>
