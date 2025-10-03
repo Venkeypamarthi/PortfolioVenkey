@@ -1,5 +1,10 @@
 import { QueryClient, QueryFunction } from "@tanstack/react-query";
 
+// 1. DEFINE YOUR LIVE API BASE URL HERE
+// **IMPORTANT**: If your API calls include the /api prefix, keep it here.
+// e.g., if you fetch(['projects']), this should be 'https://venkey.onrender.com/api'
+const LIVE_API_BASE_URL = 'https://venkey.onrender.com'; 
+
 async function throwIfResNotOk(res: Response) {
   if (!res.ok) {
     const text = (await res.text()) || res.statusText;
@@ -12,7 +17,10 @@ export async function apiRequest(
   url: string,
   data?: unknown | undefined,
 ): Promise<Response> {
-  const res = await fetch(url, {
+  // 2. PREPEND THE BASE URL TO apiRequest calls (if not already a full URL)
+  const fullUrl = url.startsWith('http') ? url : LIVE_API_BASE_URL + url;
+
+  const res = await fetch(fullUrl, { // <--- MODIFIED FETCH CALL
     method,
     headers: data ? { "Content-Type": "application/json" } : {},
     body: data ? JSON.stringify(data) : undefined,
@@ -29,7 +37,11 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    const res = await fetch(queryKey.join("/") as string, {
+    // 3. PREPEND THE BASE URL TO TANSTACK QUERY calls
+    // Assumes queryKey = ['api', 'projects'] or similar path components
+    const apiUrl = `${LIVE_API_BASE_URL}/${queryKey.join("/") as string}`;
+
+    const res = await fetch(apiUrl, { // <--- MODIFIED FETCH CALL
       credentials: "include",
     });
 
@@ -42,16 +54,4 @@ export const getQueryFn: <T>(options: {
   };
 
 export const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: {
-      queryFn: getQueryFn({ on401: "throw" }),
-      refetchInterval: false,
-      refetchOnWindowFocus: false,
-      staleTime: Infinity,
-      retry: false,
-    },
-    mutations: {
-      retry: false,
-    },
-  },
-});
+// ... (rest of the file remains the same)
