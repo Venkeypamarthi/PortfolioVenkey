@@ -1,6 +1,41 @@
+import { useState } from "react";
 import { Shield, Fish, Hand, Github, ExternalLink, Play, Code, Sparkles, Eye } from "lucide-react";
 
+type ModalProps = {
+  isOpen: boolean;
+  onClose: () => void;
+  videoUrl: string;
+};
+
+function Modal({ isOpen, onClose, videoUrl }: ModalProps) {
+  if (!isOpen) return null;
+
+  return (
+    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+      <div className="bg-white rounded-lg shadow-lg w-11/12 md:w-2/3 lg:w-1/2">
+        <div className="flex justify-between items-center p-4 border-b">
+          <h2 className="text-xl font-bold">Live Demo</h2>
+          <button onClick={onClose} className="text-gray-500 hover:text-gray-800">&times;</button>
+        </div>
+        <div className="p-4">
+          <iframe
+            src={videoUrl}
+            title="Live Demo Video"
+            className="w-full h-64 md:h-96"
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Projects() {
+  const [isModalOpen, setModalOpen] = useState(false);
+  const [currentVideoUrl, setCurrentVideoUrl] = useState<string>("");
+
   const projects = [
     {
       title: "Fileless Malware Detection System",
@@ -16,14 +51,7 @@ export default function Projects() {
       icon: Shield,
       image:
         "https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&h=600",
-      links: [
-        {
-          type: "github",
-          icon: Github,
-          url: "https://github.com/Venkeypamarthi",
-        },
-        { type: "demo", icon: ExternalLink, url: "#" },
-      ],
+      videoUrl: "./assets/epics.mp4",
     },
     {
       title: "Seafood Supply Chain Communication Platform",
@@ -55,6 +83,18 @@ export default function Projects() {
     },
   ];
 
+  const openModal = (videoUrl: string | undefined) => {
+    if (videoUrl) {
+      setCurrentVideoUrl(videoUrl);
+      setModalOpen(true);
+    }
+  };
+
+  const closeModal = () => {
+    setModalOpen(false);
+    setCurrentVideoUrl("");
+  };
+
   return (
     <section id="projects" className="py-20 bg-dark-secondary relative overflow-hidden">
       {/* Floating background elements */}
@@ -77,7 +117,7 @@ export default function Projects() {
               className={`group bg-dark-card rounded-xl overflow-hidden hover:bg-dark-card/80 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-blue-accent/10 ${
                 index % 2 === 0 ? 'animate-slide-in-left' : 'animate-slide-in-right'
               }`}
-              style={{animationDelay: `${index * 0.2}s`}}
+              style={{ animationDelay: `${index * 0.2}s` }}
             >
               <div className="md:flex">
                 <div
@@ -108,7 +148,7 @@ export default function Projects() {
                     ))}
                   </div>
                   <div className="flex gap-4">
-                    {project.links.map((link, linkIndex) => (
+                    {project.links?.map((link, linkIndex) => (
                       <a
                         key={linkIndex}
                         href={link.url}
@@ -124,6 +164,12 @@ export default function Projects() {
                               : "Demo Video"}
                       </a>
                     ))}
+                    <button
+                      onClick={() => openModal(project.videoUrl)}
+                      className="bg-blue-accent text-white px-4 py-2 rounded hover:bg-blue-accent/80 transition cursor-pointer"
+                    >
+                      Live Demo
+                    </button>
                   </div>
                 </div>
                 <div
@@ -139,6 +185,7 @@ export default function Projects() {
             </div>
           ))}
         </div>
+        <Modal isOpen={isModalOpen} onClose={closeModal} videoUrl={currentVideoUrl} />
       </div>
     </section>
   );

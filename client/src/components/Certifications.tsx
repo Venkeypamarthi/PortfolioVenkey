@@ -7,6 +7,18 @@ import {
 export default function Certifications() {
   const certifications = [
     {
+      title: " Certified Application Developer",
+      provider: "ServiceNow",
+      description: "a credential that validates a developer's ability to design, build, and implement custom applications on the ServiceNow platform. Certificate NO:  27442213",
+      date: "September 17, 2025"
+    },
+    {
+      title: "  Certified System Administrator",
+      provider: "ServiceNow",
+      description: "Proficient in configuring, implementing, and maintaining the ServiceNow platform to streamline business processes and deliver IT services.  Certificate NO:   27357078",
+      date: "August 02, 2025"
+    },
+    {
       title: "Java Programming Fundamentals",
       provider: "GalileoX (Universidad Galileo)",
       description: "Comprehensive course covering Java basics, object-oriented programming, and application development fundamentals. Certificate ID: e1aa48c31c824fa589ff926625979612",
@@ -177,3 +189,4 @@ export default function Certifications() {
     </section>
   );
 }
+
